@@ -1,0 +1,47 @@
+name: MediaLicense
+version: 1.0.0
+main: de.javakuba.medialicense.MediaLicensePlugin
+api-version: 1.21
+author: javakuba
+description: Media license system with Discord integration
+
+depend:
+  - LuckPerms
+
+commands:
+  license-redeem:
+    description: Redeem a Media license key
+    usage: /license-redeem <key>
+    permission: medialicense.redeem
+
+  license-admin:
+    description: Add or remove license admins
+    usage: /license-admin <add|remove> <player>
+    permission: medialicense.admin
+
+  license-revoke:
+    description: Revoke a player's Media license
+    usage: /license-revoke <player> [reason]
+    permission: medialicense.revoke
+
+  license-blacklist:
+    description: Blacklist or un-blacklist a player from using licenses
+    usage: /license-blacklist <add|remove> <player> [reason]
+    permission: medialicense.blacklist
+
+permissions:
+  medialicense.redeem:
+    description: Allows redeeming a license key
+    default: true
+
+  medialicense.admin:
+    description: Allows managing license admins (javakuba + api admins only)
+    default: false
+
+  medialicense.revoke:
+    description: Allows revoking licenses
+    default: false
+
+  medialicense.blacklist:
+    description: Allows blacklisting players
+    default: false

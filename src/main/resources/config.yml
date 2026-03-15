@@ -1,0 +1,7 @@
+# MediaLicense Plugin Configuration
+
+api:
+  # URL of your Node.js API server (Discord bot backend)
+  url: "http://localhost:3000"
+  # Must match the API_SECRET in your .env file
+  secret: "changeme_secret_use_something_long_and_random"
