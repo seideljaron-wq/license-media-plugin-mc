@@ -1,0 +1,38 @@
+name: Build MediaLicense Plugin
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: ☕ Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: 🔨 Build with Maven
+        run: mvn clean package -B --no-transfer-progress
+
+      - name: 📦 Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediaLicense-${{ github.run_number }}
+          path: target/MediaLicense.jar
+          retention-days: 30
+
+      - name: 🏷️ Show JAR info
+        run: |
+          echo "✅ Build complete!"
+          ls -lh target/MediaLicense.jar
